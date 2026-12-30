@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const siteUrl = process.env.NUXT_SITE_URL || 'http://127.0.0.1:3000'
-const siteName = 'Maan Special Education Center'
+const siteName = 'Maan Center for Special Education'
 const siteDescription = 'Individualized education, therapy, and family support for children with diverse learning needs.'
 const ogImageSecret = process.env.NUXT_OG_IMAGE_SECRET
 const indexable = process.env.NUXT_SITE_INDEXABLE
@@ -143,6 +143,6 @@ export default defineNuxtConfig({
 
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
-    exclude: ['/design-demos/**']
+    exclude: ['/design-demos/**', '/dashboard', '/dashboard/**', '/ar/dashboard', '/ar/dashboard/**']
   }
 })

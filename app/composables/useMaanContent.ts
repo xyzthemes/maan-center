@@ -193,7 +193,7 @@ const normalizeSeo = (seo: StoredSeo | null | undefined, fallback: Partial<MaanS
 })
 
 const toMaanPost = (p: ApiPost, locale: 'en' | 'ar'): MaanPost => {
-  const description = p.description || 'Insights and updates from Maan Special Education Center.'
+  const description = p.description || 'Insights and updates from Maan Center for Special Education.'
   return {
     slug: p.slug,
     locale,

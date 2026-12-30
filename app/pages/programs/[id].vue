@@ -79,7 +79,7 @@ useSchemaOrg([
     '@type': 'Service',
     'name': program.value.title,
     'description': program.value.lead,
-    'provider': { '@type': 'Organization', 'name': 'Maan Special Education Center' },
+    'provider': { '@type': 'Organization', 'name': 'Maan Center for Special Education' },
     'areaServed': { '@type': 'Country', 'name': 'Bahrain' }
   },
   defineBreadcrumb({

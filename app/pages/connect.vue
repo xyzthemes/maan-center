@@ -2,14 +2,14 @@
 const groups = useMaanSocialLinks()
 
 useSeoMeta({
-  title: 'Connect with Maan — All Channels | Maan Special Education Center',
-  description: 'Find every Maan Special Education Center channel in one place — WhatsApp, Instagram, Facebook, YouTube, LinkedIn, and Dr. Osama Madbooly’s personal and outreach accounts.'
+  title: 'Connect with Maan — All Channels | Maan Center for Special Education',
+  description: 'Find every Maan Center for Special Education channel in one place — WhatsApp, Instagram, Facebook, YouTube, LinkedIn, and Dr. Osama Madbooly’s personal and outreach accounts.'
 })
 
 useSchemaOrg([
   defineWebPage({
     name: 'Connect with Maan',
-    description: 'All official social, messaging, and outreach channels for Maan Special Education Center and Dr. Osama Madbooly.',
+    description: 'All official social, messaging, and outreach channels for Maan Center for Special Education and Dr. Osama Madbooly.',
     inLanguage: 'en'
   }),
   defineBreadcrumb({

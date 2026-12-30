@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
   locale?: 'en' | 'ar'
+  byDirector?: boolean
 }>()
 </script>
 
@@ -31,16 +32,27 @@ defineProps<{
         class="mt-0.5 font-semibold"
         style="color: var(--maan-ink);"
       >
-        {{ locale === 'ar' ? 'فريق مركز معاً' : 'Maan Center Team' }}
+        <template v-if="byDirector">
+          {{ locale === 'ar' ? 'د. أسامة أحمد مدبولي' : 'Dr. Osama Madbooly' }}
+        </template>
+        <template v-else>
+          {{ locale === 'ar' ? 'فريق مركز معاً' : 'Maan Center Team' }}
+        </template>
       </p>
       <p
         class="mt-1 text-sm"
         style="color: var(--maan-ink-muted);"
       >
-        <!-- TODO_IMPLEMENTATION_REFERENCES: per-article author attribution -->
-        {{ locale === 'ar'
-          ? 'مقالات يراجعها أخصائيو التربية الخاصة في المركز.'
-          : 'Articles reviewed by the special-education specialists at Maan.' }}
+        <template v-if="byDirector">
+          {{ locale === 'ar'
+            ? 'خبير واستشاري التربية الخاصة، مدير مركز معاً للتربية الخاصة.'
+            : 'Special education expert and consultant, director of Maan Center.' }}
+        </template>
+        <template v-else>
+          {{ locale === 'ar'
+            ? 'مقالات يراجعها أخصائيو التربية الخاصة في المركز.'
+            : 'Articles reviewed by the special-education specialists at Maan.' }}
+        </template>
       </p>
     </div>
   </aside>

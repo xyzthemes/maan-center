@@ -21,8 +21,8 @@ const dims = computed(() => {
   }
 })
 
-const wordmarkPrimary = computed(() => props.locale === 'ar' ? 'مركز معاً' : 'Maan')
-const wordmarkSecondary = computed(() => props.locale === 'ar' ? 'للتربية الخاصة' : 'Special Education Center')
+const wordmarkPrimary = computed(() => props.locale === 'ar' ? 'مركز معاً' : 'Maan Center')
+const wordmarkSecondary = computed(() => props.locale === 'ar' ? 'للتربية الخاصة' : 'for Special Education')
 
 // TODO_IMPLEMENTATION_REFERENCES: Replace `/logo-transparent.png` with the
 // final SVG asset when one becomes available — keep the same filename
@@ -35,7 +35,7 @@ const logoSrc = '/logo-transparent.png'
   <div class="flex items-center gap-3">
     <img
       :src="logoSrc"
-      :alt="locale === 'ar' ? 'مركز معاً للتربية الخاصة' : 'Maan Special Education Center logo'"
+      :alt="locale === 'ar' ? 'مركز معاً للتربية الخاصة' : 'Maan Center for Special Education logo'"
       :class="['shrink-0 object-contain', dims.box]"
       width="56"
       height="56"

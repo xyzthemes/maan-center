@@ -3,7 +3,7 @@
 // The contact form `onSuccess: 'redirect'` sends here.
 
 useSeoMeta({
-  title: 'Thank you — Maan Special Education Center',
+  title: 'Thank you — Maan Center for Special Education',
   description: 'Your enquiry has been received. The Maan team will follow up within one working day.',
   robots: 'noindex, nofollow'
 })

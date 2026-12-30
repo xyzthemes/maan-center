@@ -71,6 +71,25 @@ const alternatePaths = computed(() => {
   }
 })
 
+// Set by the article pages for Arabic posts that have no English version, so
+// we don't advertise a translation that doesn't exist. `route` guards against
+// a stale value after client-side navigation.
+const arabicOnly = useState<{ route: string, path: string } | null>('maan-arabic-only-article', () => null)
+const arabicOnlyUrl = computed(() => arabicOnly.value?.route === route.path
+  ? `${siteUrl.value}${encodeURI(arabicOnly.value.path)}`
+  : null)
+
+const alternateLinks = computed(() => arabicOnlyUrl.value
+  ? [
+      { rel: 'alternate', hreflang: 'ar', href: arabicOnlyUrl.value },
+      { rel: 'alternate', hreflang: 'x-default', href: arabicOnlyUrl.value }
+    ]
+  : [
+      { rel: 'alternate', hreflang: 'en', href: `${siteUrl.value}${alternatePaths.value.en}` },
+      { rel: 'alternate', hreflang: 'ar', href: `${siteUrl.value}${alternatePaths.value.ar}` },
+      { rel: 'alternate', hreflang: 'x-default', href: `${siteUrl.value}${alternatePaths.value.en}` }
+    ])
+
 useHead(() => ({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -81,10 +100,8 @@ useHead(() => ({
   ],
   link: [
     { rel: 'icon', href: '/favicon.ico' },
-    { key: 'canonical', rel: 'canonical', href: pageUrl.value },
-    { rel: 'alternate', hreflang: 'en', href: `${siteUrl.value}${alternatePaths.value.en}` },
-    { rel: 'alternate', hreflang: 'ar', href: `${siteUrl.value}${alternatePaths.value.ar}` },
-    { rel: 'alternate', hreflang: 'x-default', href: `${siteUrl.value}${alternatePaths.value.en}` },
+    { key: 'canonical', rel: 'canonical', href: arabicOnlyUrl.value || pageUrl.value },
+    ...alternateLinks.value,
     // Arabic-first webfont. Tajawal + Cairo for fallback breadth.
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
@@ -112,28 +129,27 @@ useHead(() => ({
 })
 
 useSeoMeta({
-  titleTemplate: title => title && title !== 'Maan Special Education Center' && title !== 'مركز معا للتعليم الخاص'
-    ? `${title} | ${isArabic.value ? 'مركز معا للتعليم الخاص' : 'Maan Special Education Center'}`
-    : isArabic.value ? 'مركز معا للتعليم الخاص' : 'Maan Special Education Center',
+  titleTemplate: title => title && title !== 'Maan Center for Special Education' && title !== 'مركز معا للتربية الخاصة'
+    ? `${title} | ${isArabic.value ? 'مركز معا للتربية الخاصة' : 'Maan Center for Special Education'}`
+    : isArabic.value ? 'مركز معا للتربية الخاصة' : 'Maan Center for Special Education',
   description: () => isArabic.value
     ? 'خطط تعليمية وعلاجية ودعم أسري للأطفال ذوي الاحتياجات التعليمية المتنوعة.'
     : 'Individualized education, therapy, and family support for children with diverse learning needs.',
-  ogSiteName: 'Maan Special Education Center',
+  ogSiteName: 'Maan Center for Special Education',
   ogType: 'website',
-  ogUrl: () => pageUrl.value,
+  ogUrl: () => arabicOnlyUrl.value || pageUrl.value,
   twitterCard: 'summary_large_image'
 })
 
 // LocalBusiness schema. Working hours + map link confirmed by the client and
-// emitted as structured data. Exact street address, geo coordinates, and
-// social profile URLs are still pending (see TODO_IMPLEMENTATION_REFERENCES.md).
+// emitted as structured data. Geo coordinates are still pending (see TODO_IMPLEMENTATION_REFERENCES.md).
 // Schedule (Bahrain time):
 //   Sun–Thu: 08:00–12:00 and 16:00–20:00
 //   Fri: closed
 //   Sat: 09:00–13:00
 useSchemaOrg([
   defineLocalBusiness({
-    name: 'Maan Special Education Center',
+    name: 'Maan Center for Special Education',
     alternateName: 'مركز معاً للتربية الخاصة',
     url: () => siteUrl.value,
     logo: () => `${siteUrl.value}/logo-transparent.png`,
@@ -143,9 +159,10 @@ useSchemaOrg([
     hasMap: 'https://maps.app.goo.gl/GNB7VK94az3Wcrrq8',
     address: {
       '@type': 'PostalAddress',
-      'addressCountry': 'BH',
-      'addressRegion': 'Kingdom of Bahrain'
-      // TODO_IMPLEMENTATION_REFERENCES: streetAddress, postalCode, addressLocality.
+      'streetAddress': 'Villa 1080, Road 5522, Block 255',
+      'addressLocality': 'Qalali',
+      'addressRegion': 'Muharraq Governorate',
+      'addressCountry': 'BH'
     },
     openingHoursSpecification: [
       {
@@ -184,13 +201,13 @@ useSchemaOrg([
   // Educational organization profile sits alongside LocalBusiness — Google
   // happily indexes both for a service-oriented center.
   defineOrganization({
-    name: 'Maan Special Education Center',
+    name: 'Maan Center for Special Education',
     url: () => siteUrl.value,
     logo: () => `${siteUrl.value}/logo-transparent.png`,
     description: 'Special education center supporting children with autism spectrum disorder, Down syndrome, and learning difficulties in Bahrain.'
   }),
   defineWebSite({
-    name: 'Maan Special Education Center',
+    name: 'Maan Center for Special Education',
     url: () => siteUrl.value,
     inLanguage: ['en', 'ar']
   })

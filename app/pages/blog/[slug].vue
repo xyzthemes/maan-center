@@ -46,13 +46,22 @@ const resolvedSeo = useMaanSeo({
   articlePublishedTime: post.value.publishedAt
 })
 
+const articleLanguage = maanArticleLanguage(post.value.title)
+const byDirector = isMaanDirectorArticle(post.value)
+
+const arabicOnlyPath = maanArabicOnlyPath(post.value.slug, post.value.title)
+useState<{ route: string, path: string } | null>('maan-arabic-only-article').value = arabicOnlyPath
+  ? { route: route.path, path: arabicOnlyPath }
+  : null
+
 useSchemaOrg([
   defineArticle({
     headline: resolvedSeo.title,
     description: resolvedSeo.description,
     datePublished: post.value.publishedAt,
     image: resolvedSeo.ogImage || post.value.image,
-    author: { name: 'Maan Special Education Center' }
+    inLanguage: articleLanguage,
+    author: maanArticleAuthor(byDirector, articleLanguage)
   }),
   defineBreadcrumb({
     itemListElement: [
@@ -83,7 +92,10 @@ useSchemaOrg([
       </div>
 
       <div class="mt-10">
-        <MaanArticleAuthor locale="en" />
+        <MaanArticleAuthor
+          locale="en"
+          :by-director="byDirector"
+        />
       </div>
 
       <div class="mt-6">

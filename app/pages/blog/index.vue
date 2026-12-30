@@ -79,7 +79,7 @@ const clearFilters = () => {
 }
 const { data: pageSeo } = await useAsyncData<MaanSeo>('maan-page-seo-blog', () => getPageSeo('/blog', {
   title: 'Blog',
-  description: 'Family guidance, center updates, and practical learning resources from Maan Special Education Center.'
+  description: 'Family guidance, center updates, and practical learning resources from Maan Center for Special Education.'
 }))
 const { data: resourcesForm } = await useAsyncData<MaanFormBlock | undefined>('maan-blog-resources-form', () => getFormBlockById('3e262b2d-48fc-4816-b5e8-c991817d56fc', 'en'))
 
@@ -87,11 +87,11 @@ const resolvedSeo = useMaanSeo({
   seo: pageSeo.value || undefined,
   fallback: {
     title: 'Blog',
-    description: 'Family guidance, center updates, and practical learning resources from Maan Special Education Center.'
+    description: 'Family guidance, center updates, and practical learning resources from Maan Center for Special Education.'
   },
   ogFallback: {
     title: 'Practical guidance for families and educators.',
-    description: 'Learning plans, therapy support, home routines, and inclusive education from Maan Special Education Center.',
+    description: 'Learning plans, therapy support, home routines, and inclusive education from Maan Center for Special Education.',
     eyebrow: 'Maan Blog',
     locale: 'en'
   }

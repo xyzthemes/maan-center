@@ -5,9 +5,9 @@ withDefaults(defineProps<{
   eyebrow?: string
   locale?: 'en' | 'ar'
 }>(), {
-  title: 'Maan Special Education Center',
+  title: 'Maan Center for Special Education',
   description: 'Individualized education, therapy, and family support for children with diverse learning needs.',
-  eyebrow: 'Special Education Center',
+  eyebrow: 'Special Education in Bahrain',
   locale: 'en'
 })
 </script>

@@ -14,8 +14,8 @@ const { data: posts } = await useAsyncData<MaanPost[]>('maan-home-posts', async 
   default: () => []
 })
 const { data: pageSeo } = await useAsyncData<MaanSeo>('maan-page-seo-home', () => getPageSeo('/', {
-  title: 'Maan Special Education Center | Bahrain',
-  description: 'Maan Special Education Center in Bahrain — assessment, individualized education plans, and integrated therapy for autism spectrum, Down syndrome, and learning difficulties.'
+  title: 'Maan Center for Special Education | Bahrain',
+  description: 'Maan Center for Special Education in Bahrain — assessment, individualized education plans, and integrated therapy for autism spectrum, Down syndrome, and learning difficulties.'
 }))
 const { data: resourcesForm } = await useAsyncData<MaanFormBlock | undefined>('maan-home-resources-form', () => getFormBlockById('1419faec-e263-431c-bd5f-a57f394c39f6', 'en'))
 
@@ -188,13 +188,13 @@ const statsFromSettings = computed(() => {
 const resolvedSeo = useMaanSeo({
   seo: pageSeo.value || undefined,
   fallback: {
-    title: 'Maan Special Education Center | Bahrain',
+    title: 'Maan Center for Special Education | Bahrain',
     description: 'Assessment, individualized plans, and integrated therapy for children with autism spectrum disorder, Down syndrome, and learning difficulties — in Bahrain.'
   },
   ogFallback: {
     title: 'Learning support shaped around every child.',
     description: 'Science-based assessment, individualized education plans, and integrated therapy.',
-    eyebrow: 'Maan Special Education Center',
+    eyebrow: 'Maan Center for Special Education',
     locale: 'en'
   }
 })
@@ -206,7 +206,7 @@ useSchemaOrg([
     inLanguage: 'en'
   }),
   defineItemList({
-    name: 'Maan Special Education Center — programs',
+    name: 'Maan Center for Special Education — programs',
     itemListElement: programs.map((p, i) => ({
       '@type': 'ListItem',
       'position': i + 1,
@@ -234,7 +234,7 @@ useSchemaOrg([
             Learning and therapy shaped around every child.
           </h1>
           <p class="maan-hero-copy mt-6 max-w-2xl text-lg">
-            Maan Special Education Center delivers accurate assessment, individualized education plans,
+            Maan Center for Special Education delivers accurate assessment, individualized education plans,
             and integrated therapy for children with autism spectrum disorder, Down syndrome, and
             learning difficulties — in a calm space that respects each child’s pace.
           </p>

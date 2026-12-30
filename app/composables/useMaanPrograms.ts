@@ -253,7 +253,7 @@ const ENGLISH: Record<ProgramId, ProgramContent> = {
     ctaPrimaryLabel: 'Book assessment',
     ctaSecondaryLabel: 'WhatsApp chat',
     relatedHeading: 'Related articles',
-    seoTitle: 'Autism Spectrum Programs | Maan Special Education Center',
+    seoTitle: 'Autism Spectrum Programs | Maan Center for Special Education',
     seoDescription: 'Assessment and individualized education and therapy plans for children on the autism spectrum in Bahrain — ABA, TEACCH, alternative communication, and full family support.'
   },
   'down-syndrome': {
@@ -303,7 +303,7 @@ const ENGLISH: Record<ProgramId, ProgramContent> = {
     ctaPrimaryLabel: 'Book assessment',
     ctaSecondaryLabel: 'WhatsApp chat',
     relatedHeading: 'Related articles',
-    seoTitle: 'Down Syndrome Programs | Maan Special Education Center',
+    seoTitle: 'Down Syndrome Programs | Maan Center for Special Education',
     seoDescription: 'Early intervention programs for children with Down syndrome in Bahrain — Portage-based motor support, occupational therapy, and muscle strengthening.'
   },
   'learning-difficulties': {
@@ -353,7 +353,7 @@ const ENGLISH: Record<ProgramId, ProgramContent> = {
     ctaPrimaryLabel: 'Book assessment',
     ctaSecondaryLabel: 'WhatsApp chat',
     relatedHeading: 'Related articles',
-    seoTitle: 'Learning Difficulties Programs | Maan Special Education Center',
+    seoTitle: 'Learning Difficulties Programs | Maan Center for Special Education',
     seoDescription: 'Assessment and treatment for learning difficulties — dyslexia, writing, and arithmetic — for children in Bahrain, with a structured multi-sensory approach.'
   }
 }

@@ -7,8 +7,8 @@ const contactFormId = '36493b64-2bad-4c58-9d70-785ccb12ee26'
 const fallbackContactForm = createMaanContactFormFallback('en')
 
 const { data: pageSeo } = await useAsyncData<MaanSeo>('maan-page-seo-contact', () => getPageSeo('/contact', {
-  title: 'Contact Maan Special Education Center | Bahrain',
-  description: 'Reach Maan Special Education Center in Bahrain. WhatsApp, phone, or the enquiry form — choose the channel that suits you.'
+  title: 'Contact Maan Center for Special Education | Bahrain',
+  description: 'Reach Maan Center for Special Education in Bahrain. WhatsApp, phone, or the enquiry form — choose the channel that suits you.'
 }))
 const { data: contactForm } = await useAsyncData<MaanFormBlock>('maan-contact-form', async () => {
   const block = await getFormBlockById(contactBlockId, 'en')
@@ -30,8 +30,8 @@ const { data: contactForm } = await useAsyncData<MaanFormBlock>('maan-contact-fo
 const resolvedSeo = useMaanSeo({
   seo: pageSeo.value || undefined,
   fallback: {
-    title: 'Contact Maan Special Education Center | Bahrain',
-    description: 'Reach Maan Special Education Center in Bahrain. WhatsApp, phone, or the enquiry form — choose the channel that suits you.'
+    title: 'Contact Maan Center for Special Education | Bahrain',
+    description: 'Reach Maan Center for Special Education in Bahrain. WhatsApp, phone, or the enquiry form — choose the channel that suits you.'
   },
   ogFallback: {
     title: 'Start a conversation about your child’s support',

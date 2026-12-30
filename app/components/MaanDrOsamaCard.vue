@@ -43,7 +43,7 @@ const resolvedBio = computed(() => {
   if (props.bio) return props.bio
   return isAr.value
     ? 'مؤسس مركز معاً للتربية الخاصة ومرجع متخصص في تقييم اضطراب طيف التوحد ومتلازمة داون وصعوبات التعلم. يقود د. أسامة تصميم الخطط التعليمية الفردية وتدريب الفرق العلاجية ومرافقة الأسر خطوة بخطوة.'
-    : 'Founder of Maan Special Education Center and a specialist reference in assessing autism spectrum disorder, Down syndrome, and learning difficulties. Dr. Osama leads the design of individualized education plans, the training of therapy teams, and family guidance throughout the journey.'
+    : 'Founder of Maan Center for Special Education and a specialist reference in assessing autism spectrum disorder, Down syndrome, and learning difficulties. Dr. Osama leads the design of individualized education plans, the training of therapy teams, and family guidance throughout the journey.'
 })
 
 // Each chip gets a colour by index — autism / down / ld — matching the
